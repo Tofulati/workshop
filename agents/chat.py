@@ -1,7 +1,12 @@
 from langchain_core.messages import HumanMessage, SystemMessage
 from langchain_ollama import ChatOllama
 
-llm = ChatOllama(model="qwen3.5:4b", temperature=0, num_ctx=8194)
+import os
+from dotenv import load_dotenv
+
+load_dotenv()
+
+llm = ChatOllama(model=os.getenv("OLLAMA_MODEL"), temperature=0, num_ctx=8194)
 messages = [SystemMessage("You are a concise coding assistant.")]
 
 while True:

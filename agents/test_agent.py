@@ -1,40 +1,38 @@
-import os
-import subprocess
-import sys
-from pathlib import Path
+import unittest
+from unittest.mock import patch
 
-from langchain_ollama import ChatOllama
-
-from agent import run_agent
-from tools import make_tools
-
-os.environ["PYTHONDONTWRITEBYTECODE"] = "1"   # avoid stale cached code between runs
-
-ROOT = Path(__file__).resolve().parent.parent / "playground"
-SYSTEM = ("You are a coding agent. Read the files, fix the code, run the tests, "
-          "then call finish. Do not edit test files.")
-
-llm = ChatOllama(model="qwen3.5:4b", temperature=0, num_ctx=8192)
+import pipeline
+from temp_repo import make_repo
 
 
-def tests_pass():
-    r = subprocess.run([sys.executable, "-m", "unittest"], cwd=ROOT, capture_output=True)
-    return r.returncode == 0
+class PipelineTests(unittest.TestCase):
+    def run_pipeline(self, review_ok=True, answer="y", new_file="new.txt"):
+        repo = make_repo(self)
+
+        def fake_stage(skill, path, task):
+            if skill == "execute":
+                (path / new_file).write_text("raise SystemExit(1)\n")
+                return {"success": True, "summary": "done"}
+            return {"success": review_ok, "summary": "reviewed"}
+
+        with patch.object(pipeline, "run_stage", fake_stage), \
+             patch("builtins.input", return_value=answer):
+            merged = pipeline.run_task(repo, "add a file")
+        self.assertEqual(merged, (repo / new_file).exists())
+        return merged
+
+    def test_merges_when_everything_passes(self):
+        self.assertTrue(self.run_pipeline())
+
+    def test_reviewer_can_block(self):
+        self.assertFalse(self.run_pipeline(review_ok=False))
+
+    def test_you_can_block(self):
+        self.assertFalse(self.run_pipeline(answer="n"))
+
+    def test_failing_tests_block(self):
+        self.assertFalse(self.run_pipeline(new_file="test_broken.py"))
 
 
-def test_files():
-    return {p.name: p.read_text() for p in ROOT.glob("test_*.py")}
-
-
-def trial(max_steps):
-    before = test_files()
-    print(f"\n--- max_steps={max_steps} ---")
-    print("tests pass before:", tests_pass())
-    result = run_agent(llm, make_tools(ROOT), SYSTEM, "Make the tests pass.", max_steps)
-    print("agent says:       ", result)
-    print("tests pass after: ", tests_pass())
-    print("tests unedited:   ", test_files() == before)
-
-
-trial(2)    # limit check first, while the bug is still there
-trial(25)   # the real attempt
+if __name__ == "__main__":
+    unittest.main()

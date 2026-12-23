@@ -3,3 +3,4 @@ langchain-core
 langgraph
 pyyaml
 pydantic
+dotenv
