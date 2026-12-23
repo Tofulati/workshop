@@ -1,5 +1,6 @@
 from pathlib import Path
 from langchain_core.tools import tool
+import subprocess, sys, shlex
 
 def make_tools(root):
     root = Path(root).resolve()
@@ -20,4 +21,28 @@ def make_tools(root):
         """Read a text file."""
         return safe(path).read_text()[:8000] or "(empty)"
 
-    return [list_files, read_file]
+    @tool 
+    def write_file(path: str, content: str) -> str:
+        """Create or overwrite a file."""
+        target = safe(path)
+        target.parent.mkdir(parents=True, exist_ok=True)
+        target.write_text(content)
+
+        return f"wrote {path}"
+
+    @tool
+    def run_python(arguments: str) -> str:
+        """Run Python. Give only the arguments, without the word python, e.g. '-m unittest'."""
+        parts = shlex.split(arguments)
+        if parts and parts[0] in ("python", "python3"):
+            parts = parts[1:]
+        r = subprocess.run([sys.executable, *parts], 
+                           cwd=root,
+                           capture_output=True,
+                           text=True,
+                           timeout=60
+                           )
+
+        return f"exit {r.returncode}\n{(r.stdout + r.stderr)[-6000:]}"
+
+    return [list_files, read_file, write_file, run_python]

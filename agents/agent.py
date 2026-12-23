@@ -24,4 +24,7 @@ for step in range(10):
         except Exception as e:
             result = f"error: {e}"
 
+        # Print debug if necessary
+        # print(" [Debug]", str(result)[:300])
+
         messages.append(ToolMessage(str(result), tool_call_id=call["id"]))
