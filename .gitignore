@@ -8,5 +8,8 @@
 # Random cache
 *__pycache__
 
+# Worktrees for Agents
+.worktrees/
+
 # LangSmith Stuff (later imp)
 .langgraph_api/
