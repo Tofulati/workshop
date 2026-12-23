@@ -1,0 +1,5 @@
+langchain-ollama
+langchain-core
+langgraph
+pyyaml
+pydantic

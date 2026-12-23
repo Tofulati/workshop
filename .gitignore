@@ -1,0 +1,5 @@
+# Apple hidden
+.DS_Store
+
+# Env
+.venv
