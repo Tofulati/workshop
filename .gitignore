@@ -1,8 +1,12 @@
 # Apple hidden
 .DS_Store
 
-# Env
+# Env Secrets :)
 .venv
+.env
 
 # Random cache
 *__pycache__
+
+# LangSmith Stuff (later imp)
+.langgraph_api/
