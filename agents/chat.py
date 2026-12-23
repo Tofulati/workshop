@@ -11,4 +11,4 @@ while True:
     messages.append(HumanMessage(text))
     reply = llm.invoke(messages)
     messages.append(reply)
-    print(reply.context, reply.usage_metadata)
+    print(reply.content, reply.usage_metadata)

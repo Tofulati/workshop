@@ -3,3 +3,6 @@
 
 # Env
 .venv
+
+# Random cache
+*__pycache__
