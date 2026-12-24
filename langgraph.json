@@ -1,0 +1,5 @@
+{
+  "dependencies": ["."],
+  "graphs": {"orchestrator": "./workshop/studio.py:graph"},
+  "env": ".env"
+}
