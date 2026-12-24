@@ -111,7 +111,7 @@ def build_orchestrator(cfg):
                     worktree.merge(cfg.repo, r["name"])
                     worktree.remove(cfg.repo, r["name"])
                     mark_done(r["task"])
-                    staus = "merged"
+                    status = "merged"
                 except RuntimeError as e:
                     status = f"merge failed: {e}"
             report.append(f"{r['name']} ({r['task']}): {status}")
