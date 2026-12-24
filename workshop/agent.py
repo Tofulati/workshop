@@ -2,6 +2,7 @@ from langchain_core.messages import HumanMessage, SystemMessage, ToolMessage
 from langchain_core.tools import tool
 from langgraph.graph import END, START, MessagesState, StateGraph
 
+
 class State(MessagesState):
     root: str
     task: str

@@ -3,6 +3,7 @@ import tomllib
 from dataclasses import dataclass, field, fields
 from pathlib import Path
 
+
 @dataclass
 class Config:
     repo: Path
