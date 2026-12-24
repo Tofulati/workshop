@@ -99,7 +99,7 @@ def build_orchestrator(cfg):
 
         if passed: 
             answer = interrupt({"question": "Merge which? all, none, or names separated by commas", "changes": {r["name"]: r["diff"][:4000] for r in passed}})
-            answer = str(answer).strip().sript('"').lower()
+            answer = str(answer).strip().strip('"').lower()
             names = [n.strip() for n in answer.split(",")]
             chosen = [r for r in passed if answer == "all" or r["name"] in names]
 

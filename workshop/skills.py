@@ -13,7 +13,7 @@ def load_skill(cfg, name):
         path = DEFAULTS / f"{name}.md"
     text = path.read_text(encoding="utf-8")
     parts = text.split("---", 2)
-    if not text.startswith("---") or len(parts < 3):
+    if not text.startswith("---") or len(parts) < 3:
         raise ValueError(f"{path}: needs a header between two --- lines")
     skill = {"tools": [], **(yaml.safe_load(parts[1]) or {}), "body": parts[2].strip()}
     unknown = set(skill["tools"]) - TOOL_NAMES
