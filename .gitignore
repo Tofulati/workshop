@@ -6,10 +6,14 @@
 .env
 
 # Random cache
-*__pycache__
+*__pycache__/
 
 # Worktrees for Agents
 .worktrees/
 
 # LangSmith Stuff (later imp)
 .langgraph_api/
+
+# Build cache
+*.egg-info/
+build/
