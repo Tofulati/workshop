@@ -1,5 +1,0 @@
-{
-  "dependencies": ["."],
-  "graphs": {"orchestrator": "./main.py:graph"},
-  "env": ".env"
-}

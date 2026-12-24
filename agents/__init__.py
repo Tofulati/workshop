@@ -1,1 +1,0 @@
-"""Workshop: A local agent orchestration utilizing Ollama and LangGraph. Manage your workflows locally."""

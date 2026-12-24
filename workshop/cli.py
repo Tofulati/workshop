@@ -4,8 +4,6 @@ import subprocess
 import urllib.request
 import os
 
-from dotenv import load_dotenv
-
 from langchain_core.messages import HumanMessage
 from langgraph.checkpoint.memory import InMemorySaver
 from langgraph.types import Command
@@ -16,7 +14,7 @@ from workshop.skills import DEFAULTS, load_skill
 from workshop.worktree import git
 
 CONFIG = f"""
-    model = "{load_dotenv("OLLAMA_MODEL")}"
+    model = "{os.getenv("OLLAMA_MODEL")}"
     context = 8192
     reasoning = false
     max_parallel = 1
