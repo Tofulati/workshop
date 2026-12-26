@@ -7,7 +7,7 @@ from pathlib import Path
 @dataclass
 class Config:
     repo: Path
-    model: str = os.getenv("OLLAMA_MODEL")
+    model: str = "qwen3.5:4b"
     base_url: str = "http://localhost:11434"
     context: int = 8192
     reasoning: bool = False
