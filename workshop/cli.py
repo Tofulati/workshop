@@ -13,7 +13,7 @@ from workshop.skills import DEFAULTS, load_skill
 from workshop.worktree import git
 
 CONFIG = f"""
-    model = "{os.getenv("OLLAMA_MODEL")}"
+    model = "qwen3.5:4b"
     context = 8192
     reasoning = false
     max_parallel = 1
